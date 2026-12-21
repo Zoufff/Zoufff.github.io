@@ -329,7 +329,7 @@ app.addEventListener('click',ev=>{if(ev.target.closest('.set')&&!ev.target.close
  if(d.w){S.marks=S.marks||{};const[z,i]=d.w.split(':');return sheet(+z,+i)}
  if(d.go)return go(d.go);if(d.a)return A[d.a](b);
  if('nog'in d)return toast('Dit onderdeel zit nog niet in het prototype.');
- if(d.kies){const[k,i]=d.kies.split(':');S[k]=+i;app.querySelectorAll('.opt').forEach((o,j)=>o.setAttribute('aria-checked',j==i));const h=$('.hint');if(h)h.textContent='';return hot()}
+ if(d.kies){const[k,i]=d.kies.split(':');if(k==='dialect'&&i==='1')return toast('Dit onderdeel is nog niet beschikbaar in het prototype. Kies Al Hoceima om verder te gaan.');S[k]=+i;app.querySelectorAll('.opt').forEach((o,j)=>o.setAttribute('aria-checked',j==i));const h=$('.hint');if(h)h.textContent='';return hot()}
  if(d.v){const h=$('.hint');if(d.v==='doel'){if(!S.doel.trim())return h.textContent='Typ eerst je doel.';return go('niveau')}if(S[d.v]===null)return h.textContent='Kies eerst een antwoord.';return go({dialect:'doel',begrip:'spreek',spreek:'startpunt'}[d.v])}
  if(d.pin){S.pin=+d.pin;app.querySelectorAll('.pin').forEach((p,i)=>{p.setAttribute('aria-pressed',i===S.pin);p.firstChild.outerHTML=pinS(i===S.pin)});$('.card').innerHTML=kaartje();return}
  if(d.deel){const n=+d.deel;if(n===2)return go('intro');if(n===1)return toast('Deel 1 zit niet in dit prototype.');if(n===3&&S.af)return toast('Deel 3 zit nog niet in het prototype.');return toast(`Rond eerst deel ${n-1} af.`)}});
