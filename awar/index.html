@@ -292,7 +292,6 @@ async function knop(){if(bezig)return;bezig=true;const scr=S.scr;try{
 }finally{bezig=false}}
 const na={
  luister:()=>luister(),zeg:()=>voorbeeld(),form:()=>denktijd(DENK_OEFENEN[S.z]),ronde:()=>denktijd(DENK_RONDE[S.ronde]),
- klaar:()=>bendir(),
  kaart(){const p=$('.pan');p.scrollLeft=76+(p.clientWidth<390?(390-p.clientWidth)/2*.3:(390-p.clientWidth)/2);p.scrollTop=Math.max(3,760-p.clientHeight);let d=null;p.onpointerdown=e=>{if(e.pointerType==='mouse')d=[e.clientX+p.scrollLeft,e.clientY+p.scrollTop]};p.onpointermove=e=>{if(d){p.scrollLeft=d[0]-e.clientX;p.scrollTop=d[1]-e.clientY}};p.onpointerup=p.onpointerleave=()=>d=null},
 };
 function go(n){clean.forEach(f=>f());clean=[];stopAudio?.();neemt=false;S.scr=n;app.innerHTML=V[n]();if($('.dim'))$('.scr').inert=true;na[n]?.();hot()}
