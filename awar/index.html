@@ -268,12 +268,12 @@ const nogGeen=src=>src?'':'<span class="ph">Audio volgt nog</span>';
 const gear=`<button class="gear" data-a="set" aria-label="Instellingen">${I('settings')}</button>`;
 const play=(a,c='')=>`<button class="play ${c}" data-a="${a}" aria-label="Speel af">${I('play_arrow')}</button>`;
 const micB=`<div class="mw"><div class="tm">00:00</div><button class="mic" data-a="mic" aria-label="Opnemen">${I('mic')}</button><p class="mc">Tik om in te spreken</p></div>`;
-const vraag=`<div class="vq"><p>Lijkt jouw versie op die van de moedertaalspreker?</p><div><button class="xv" data-a="nee" aria-label="Nee">${I('close')}</button><button class="xv y" data-a="ja" aria-label="Ja">${I('vink')}</button></div></div>`;
+const vraag=`<div class="vq"><p>Lijkt jouw versie op die van de moedertaalspreker?</p><div><button class="xv" data-a="nee" aria-label="Nee">${I('close')}</button><button class="xv y" data-a="ja" aria-label="Ja">${I('check')}</button></div></div>`;
 const jouw=`<div class="mine"><button class="mic" data-a="jouw" aria-label="Speel jouw versie af">${I('golf')}</button>Jouw versie</div>`;
 const modal=(ic,c,h,p,L,b)=>`<div class="dim"><div class="mo" role="dialog" aria-modal="true" aria-label="${h}"><div class="co ${c}">${I(ic)}</div><h2>${h}</h2><p>${p}</p>${L.length?`<ul>${L.map(([i,t])=>`<li>${I(i)}${t}</li>`).join('')}</ul>`:''}${b}</div></div>`;
 const btn=(t,a,c='')=>`<button class="btn ${c}" data-${a.includes(':')?a.split(':')[0]+'="'+a.split(':')[1]:'go="'+a}">${t}</button>`;
 const doelen=["Het werkwoord ‘gaan’ in tegenwoordige tijd","Het woord angst in een bepaalde context gebruiken","Situaties omschrijven met details"];
-const goal=t=>`<div class="gl"><span class="g">${I('vink')}</span><span>${t}</span></div>`;
+const goal=t=>`<div class="gl"><span class="g">${I('check')}</span><span>${t}</span></div>`;
 const gegroet=(b,w)=>`<i>${b}</i>${w}`;
 /* ====== SCHERMEN ====== */
 const pinS=on=>`<svg viewBox="0 0 55 70"><ellipse cx="27.5" cy="61.5" rx="19" ry="6" fill="#0E1B3D" fill-opacity=".18"/><g fill="${on?'#00D1FF':'#fff'}"><path d="M27.5 61.5 17.2 44.4h20.6z"/><rect x="1.7" y="1.7" width="51.6" height="47.8" rx="15.4"/></g><rect x="6.9" y="6.8" width="41.2" height="37.6" rx="11.1" fill="#FFC21A"/><g fill="#0E1B3D">${[[10.3,21.3,8.6],[16.3,17.1,17],[22.3,12.8,25.6],[28.4,17.9,15.4],[34.4,14.5,22.2],[40.4,20.5,10.2]].map(([x,y,h])=>`<rect x="${x}" y="${y}" width="4.3" height="${h}" rx="2.1"/>`).join('')}</g></svg>`;
