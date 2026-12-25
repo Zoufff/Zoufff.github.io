@@ -436,7 +436,7 @@ const A={
  gramJouw(e){if(!opnG)return toast('Er is geen opname, omdat de microfoon hier niet werkt.');druk(e,opnG,2.5)},
  kaartWolken(){go('kaart');const w=document.createElement('div');w.className='wolken';w.innerHTML=`<div class="wl">${WOLK}</div><div class="wr">${WOLK}</div>`;$('.scr').appendChild(w);setTimeout(()=>w.remove(),2400)},
  nietProto(){toast('In dit prototype is alleen '+TITEL+' uitgewerkt.')},
- herhStart(){S.herh='les';S.z=0;S.ronde=0;go('oef1')},
+ herhStart(){S.tO=S.vO=(S.begrip??2)===0;S.herh='les';S.z=0;S.ronde=0;go('oef1')},
  herhGram(){S.ht='g';S.herh='gram';go('gram')},
  htab(e){S.ht=e.dataset.t;S.hopen=false;go('herhalen')},
  hopen(){const y=$('.pg').scrollTop;S.hopen=!S.hopen;go('herhalen');$('.pg').scrollTop=y},
